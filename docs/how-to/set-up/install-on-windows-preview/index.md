@@ -123,7 +123,11 @@ is the one the command and the service read, and the other way round.
   carries on by itself once it is done. If its button does not open Google
   Chrome, the screen says so: open it from the Start menu, then come back to
   Blowhorn. The welcome screen and its sign-in
-  button come after. The tray icon is drawn white on a dark
+  button come after. Sign-in opens in Google Chrome, whatever your default
+  browser is (Microsoft Edge included): Blowhorn works through Chrome, so
+  that is where your Blowhorn session belongs. Only a computer with no
+  Google Chrome opens sign-in in the default browser, and Blowhorn says so
+  when it does. The tray icon is drawn white on a dark
   taskbar and black on a light one, so it can be seen.
 - The app registering its Chrome connection and its start-at-sign-in task for
   your user when it starts, with no extra step from you, and the uninstaller
@@ -196,7 +200,9 @@ is the one the command and the service read, and the other way round.
   Terminals already open keep their old `PATH`: open a new one. Removing the
   app takes the folder off your `PATH` again. `npx blowhorn-axi` finds the
   same `blowhorn-axi.exe`, with or without the `PATH` entry. Built and tested
-  elsewhere, not yet tried on a real Windows computer.
+  elsewhere, not yet tried on a real Windows computer. The npm package
+  `blowhorn-mcp` installs on Windows from its next release; the release before
+  it lists only macOS, so npm refuses it there with `EBADPLATFORM`.
 
 ## What does not work yet
 
@@ -335,13 +341,38 @@ back on. `blowhorn service uninstall` removes the task altogether.
 
 Blowhorn checks for a newer Windows release when it starts and every few
 hours. When one exists, the Settings badge, a prompt at launch and **File,
-Check for Updates** name the version, and **Update** opens its release page.
-The app does not download or install it for you yet. A copy installed from the
-Microsoft Store is updated by the Store and offers nothing itself.
+Check for Updates** name the version, and **Update now** installs it in
+place. A copy installed from the Microsoft Store is updated by the Store and
+offers nothing itself.
 
-To update, quit Blowhorn from its tray icon, download the newer installer
-from the [download page](https://blowhorn.ai/download/) and run it over the
-old one; your data stays in your Blowhorn account. If Blowhorn is still open,
+**Update now** downloads the installer and refuses it unless it is the file
+the release published: its sha256 must equal the one GitHub states for it, its
+signature must be intact and be the signature of the Blowhorn you are running,
+and its version must be the one offered and newer than yours. It also fetches
+the installer of the version you run, so there is a way back. It then asks
+whether to quit (as any quit does), stops the background service at a safe
+point, quits, runs the installer silently and reopens Blowhorn. If the new
+version does not report that it started within 90 seconds, or the installer
+fails, the previous version's installer runs and reopens that version. Either
+way a failure is shown in the update window when Blowhorn opens, saying whether
+your previous version was restored. Blowhorn then deletes both downloaded
+installers. Your data stays in your Blowhorn account.
+
+Before it quits, Blowhorn waits up to 20 seconds for the update helper to
+report that it started. If it does not, Blowhorn stays open, starts its
+background service again and says that nothing was installed; **Update now**
+can be tried again. The helper keeps a step log, `update.log`, in the update's
+folder under the update cache until the next launch removes it.
+
+**Windows 3.0.30 cannot update itself in the app.** Its helper never runs, so
+**Update now** quits Blowhorn and installs nothing. Update from 3.0.30 by hand:
+download the newer installer from the [download page](https://blowhorn.ai/download/)
+and run it over the old one, as below. In-app updates work again from the
+version after 3.0.30.
+
+If you prefer to update by hand, quit Blowhorn from its tray icon, download the
+newer installer from the [download page](https://blowhorn.ai/download/) and run
+it over the old one. If Blowhorn is still open,
 the installer asks "Blowhorn is running. Click OK to close it. If it doesn't
 close, try closing it manually." in a small dialog in front of its progress
 window. Choose **OK** and the install carries on, or **Cancel** to keep the
@@ -360,6 +391,14 @@ this computer in `%APPDATA%\Blowhorn` (for example
 across, so you are not asked to set up again, and it leaves the old folder as
 it is.
 
+The Blowhorn Chrome extension's side panel reads which Blowhorn profile each
+Chrome profile is linked to, whether setup is finished and your Cast
+characters setting from `%LOCALAPPDATA%\Blowhorn`, where the app writes them.
+Earlier previews wrote them to `.local\share\blowhorn` in your user folder,
+where the side panel never found them, so it showed no link. After you update,
+the app writes them to the right folder when it next opens and finds the
+extension connected; the old folder is no longer used.
+
 Earlier previews also kept the engine's settings and logs for the app in a
 `home` folder inside that app folder, apart from the ones the background
 service and the command used in `%LOCALAPPDATA%\Blowhorn\home`. The first
@@ -369,9 +408,13 @@ It never replaces a file already there: where both had a `.blowhorn.yaml`, the
 one in `%LOCALAPPDATA%\Blowhorn\home` stays, and the app's earlier copy is left
 in `%APPDATA%\Blowhorn Dev\home` for you to compare. To remove Blowhorn, open **Settings, Apps,
 Installed apps**, choose **Blowhorn** and **Uninstall**. The uninstaller
-removes the app, its Chrome connection and its start-at-sign-in task, and
-leaves your data folder alone. It first ends Blowhorn's programs, including
+removes the app, its Chrome connection, its start-at-sign-in task and its
+`blowhorn://` link handler, and leaves your data folder alone. It first ends Blowhorn's programs, including
 the one Chrome starts for the extension. If one keeps coming back, the
 uninstaller says so, leaves the app installed and exits with code 2; close what
 restarts it and run it again.
+
+The `resources` folder inside the install folder holds `LICENSE`, Blowhorn's own
+license, and `THIRD-PARTY-NOTICES.txt`, the license notice for the one
+Windows-only component this build adds (`uds_windows`).
 

@@ -1,7 +1,7 @@
 # Set up Blowhorn at first muster
 
 
-> What each step of the desktop app's first-muster setup does, and what it never does.
+> What each step of the desktop app&#39;s first-muster setup does, and what it never does.
 
 
 
@@ -14,7 +14,8 @@ Once you are signed in, you can also leave it with **Finish later**: that
 finishes setup only when everything setup needs is in place (you are signed
 in, the engine answers, and the extension is ready). Short of that, the
 wizard closes for this session and opens again the next time you open
-Blowhorn, with Home's **Finish setting up** naming what is left. The sign-in
+Blowhorn, with the line beside Home's **Finish setting up** naming the next
+step, such as **Next step: connect the Chrome extension**. The sign-in
 screens don't offer it, since you still need to sign in, and neither do the
 organization pick or the step that sets up your account.
 
@@ -85,7 +86,9 @@ needs something your earlier setup did not do.
   there is nothing to change. **Continue** moves on. The row of five steps
   across the top (Mission, Sign in, Browser, Profiles, First activity) shows
   where you are on every screen, and **Back** at the bottom left returns to
-  the screen before.
+  the screen you came from, and moves the keyboard to its title. Blowhorn keeps
+  the screens you have been through, so Back works the same after you quit and
+  reopen the app.
 - **Profiles:** Blowhorn shows what it found in each Chrome
   profile: the Google account, and the platform accounts signed in or
   saved there. Mark each Chrome profile and each account **in use** or
@@ -105,7 +108,9 @@ needs something your earlier setup did not do.
 
   Until an account is signed in on Blowhorn's profile, a message above the
   list says: in Blowhorn's Google Chrome window, sign in to the accounts
-  Blowhorn posts from. The list stays under it. **Open the window again**
+  Blowhorn posts from. Under it, "Report for duty in the new window." sits
+  above a checklist of the platforms Blowhorn posts to, each marked as it is
+  read signed in on that profile. The list stays under it. **Open the window again**
   reopens the last sign-in page Blowhorn opened, or the window itself. If
   that window does not open, Blowhorn says why beside the button. The app
   looks again about every 15 seconds, and when you come back to its window,
@@ -178,10 +183,14 @@ needs something your earlier setup did not do.
   [Install the Chrome extension](/docs/how-to/set-up/install-the-chrome-extension/).
 - **First activity:** pick a platform to start with. Platforms with an
   account you signed in to come first, and the rest say they need an account
-  first. Then add a sample activity for that platform: each one says what it
-  does, when it runs and what it needs, and **Add** puts it in Activity held,
-  off, until you turn it on. **See every sample activity** opens the full
-  list. Or choose **Start from New activity** to make your own with that
+  first, also when you come back to setup at this step. Then add a sample
+  activity for that platform: each one says what it does, when it runs and
+  what it needs. **Add** saves it on or off as the Starts column of
+  [Sample activities](/docs/reference/sample-activities/) says, and the line
+  under **Add** says which: a sample that starts on, such as Weekly report or
+  Accept invitations, runs on its schedule, and one that publishes or sends
+  waits in Activity held, off, until you turn it on. **See every sample
+  activity** opens the full list. Or choose **Start from New activity** to make your own with that
   platform already picked. **Skip for now** finishes guided setup, and Home
   won't ask for a first activity again. See
   [Sample activities](/docs/reference/sample-activities/).
@@ -233,8 +242,8 @@ nothing here.
   turned on in at least one Chrome profile, set to install by your
   organization's policy, or answering. Getting ready never adds the
   extension twice: once Chrome is set to add it, it writes nothing again.
-- **Open it again any time:** choose **guided setup** at the bottom of
-  Settings.
+- **Open it again any time:** choose **Guided setup** on Settings' **Setup**
+  page.
 - **Missing tools come first:** if Blowhorn's own tools aren't set up on this
   computer yet, the Setup screen shows first. See
   [Install the app](/docs/how-to/set-up/install-the-app/).

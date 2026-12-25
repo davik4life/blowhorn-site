@@ -1,7 +1,7 @@
 # Create a Blowhorn account
 
 
-> Create your Blowhorn account, or sign in, from the desktop app's setup.
+> Create your Blowhorn account, or sign in, from the desktop app&#39;s setup.
 
 
 
@@ -25,26 +25,26 @@ says **Sign in** instead. It opens the same page.
 
 - **You sign up in your browser,** on Blowhorn's own page, never in the app.
 - **Google and GitHub work too:** they always run in your browser.
-- **Nothing to copy or paste:** when sign-up finishes, the page hands you
+- **Nothing to copy or paste:** when signup finishes, the page hands you
   back to the app and the step ticks off.
 - **Signing up with an email address adds a step:** Blowhorn sends you a
   verification email. After you follow its link, the browser goes straight
   back to the app and the step ticks off by itself. You do not need to
   switch back to the app or press anything there.
-  The app waits ten minutes for the browser, the same for a sign-up as for
+  The app waits ten minutes for the browser, the same for a signup as for
   a sign-in. If the wait runs out anyway, your account is kept: verify your
   email, then sign in. You do not need to create the account again.
 
-From the command line, `blowhorn auth login --sign-up` does the same thing
-and opens the sign-up page directly.
+From the command line, `blowhorn auth login --signup` does the same thing
+and opens the signup page directly.
 
 
 ## Create an account from the command line
 
 Agents, and anyone creating an account with no browser, use
-`blowhorn auth sign-up` or `blowhorn-axi auth sign-up`. The MCP tool
+`blowhorn auth signup` or `blowhorn-axi auth signup`. The MCP tool
 `auth_sign_up` is not exposed, because account creation is
 consequential. The steps are in
 [Create an account as an agent](/docs/how-to/set-up/create-an-account-as-an-agent/).
-The browser path remains `blowhorn auth login --sign-up`.
+The browser path remains `blowhorn auth login --signup`.
 
